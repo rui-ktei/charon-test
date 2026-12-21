@@ -4,4 +4,4 @@ RETRY_BACKOFF = 2
 
 
 def backoff_delay(attempt: int, base: int = RETRY_BACKOFF) -> int:
-    return min(base * attempt, BACKOFF_LIMIT)  # candidate 1
+    return min(base ** attempt, BACKOFF_LIMIT)
