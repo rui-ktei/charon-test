@@ -1,0 +1,22 @@
+name: plato-live probe
+
+on:
+  push:
+    branches: ['plato-live/probe*']
+
+jobs:
+  flaky:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "attempt ${{ github.run_attempt }}"
+          test "${{ github.run_attempt }}" != "1"
+  slow:
+    runs-on: ubuntu-latest
+    steps:
+      - run: sleep 45
+  after-slow:
+    needs: slow
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo after
